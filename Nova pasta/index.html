@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marcelo Benitez | Personal Trainer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- ESTILOS (Design Clean & Premium) --- */
+        :root {
+            --primary: #0047AB; /* Azul Royal */
+            --secondary: #2C3E50;
+            --bg-light: #F9FAFB;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-light);
+            color: #555;
+            line-height: 1.6;
+        }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        /* HEADER */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img { max-height: 50px; width: auto; }
+
+        .btn-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-header:hover { background-color: #003380; transform: translateY(-2px); }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            padding: 40px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #ffffff 0%, #eef2f6 100%);
+            min-height: 85vh;
+        }
+
+        .hero-text { flex: 1; max-width: 600px; padding-right: 30px; }
+        .hero h1 { font-size: 3rem; color: var(--secondary); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
+        .hero p { font-size: 1.1rem; margin-bottom: 30px; }
+        
+        .hero-img-container { flex: 1; display: flex; justify-content: center; }
+        .hero-img-container img {
+            max-height: 500px;
+            /* Filtro de sombra suave para recorte PNG */
+            filter: drop-shadow(10px 10px 20px rgba(0,0,0,0.2)); 
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0, 71, 171, 0.3);
+            transition: 0.3s;
+        }
+        .cta-btn:hover { background-color: #003380; transform: translateY(-2px); }
+
+        /* SEÇÃO SOBRE */
+        .about {
+            padding: 80px 5%;
+            background-color: var(--white);
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-img img { width: 100%; max-width: 400px; border-radius: 15px; box-shadow: var(--shadow); object-fit: cover; }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { color: var(--secondary); font-size: 2.2rem; margin-bottom: 20px; }
+
+        /* SEÇÃO RESULTADOS */
+        .results { padding: 80px 5%; background-color: var(--bg-light); text-align: center; }
+        .results h2 { color: var(--secondary); font-size: 2.2rem; margin-bottom: 40px; }
+
+        .gallery { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
+        .gallery img { width: 300px; height: 300px; object-fit: cover; border-radius: 10px; box-shadow: var(--shadow); transition: 0.3s; }
+        .gallery img:hover { transform: scale(1.03); }
+
+        /* PLAYER DE ÁUDIO */
+        .audio-container {
+            background: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            display: inline-block;
+            margin-top: 20px;
+            border: 1px solid #eee;
+        }
+        .audio-label { display: block; margin-bottom: 10px; font-weight: 600; color: var(--primary); }
+
+        /* SEÇÃO PLANOS */
+        .plans { padding: 80px 5%; background-color: var(--white); }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-header h2 { font-size: 2.5rem; color: var(--secondary); }
+
+        .cards-wrapper { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: var(--radius);
+            padding: 40px;
+            width: 320px;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            position: relative;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        
+        .price { font-size: 2.5rem; color: var(--secondary); font-weight: 700; margin: 15px 0; }
+        .price small { font-size: 1rem; color: #999; font-weight: 400; }
+        .features li { margin-bottom: 10px; display: flex; align-items: center; font-size: 0.9rem; }
+        .features i { color: var(--primary); margin-right: 10px; }
+
+        .btn-card {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            text-align: center;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            margin-top: 20px;
+            color: var(--primary);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .btn-card:hover { background: var(--primary); color: white; }
+
+        /* CTA FINAL (Imagem de Fundo) */
+        .final-cta {
+            /* Caminho corrigido para a imagem na raiz */
+            background: linear-gradient(rgba(0,71,171,0.85), rgba(0,71,171,0.9)), url('Marcelo 2.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        .final-cta h2 { color: white; margin-bottom: 20px; font-size: 2.5rem; }
+
+        footer { background: #222; color: #aaa; text-align: center; padding: 20px; }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column-reverse; text-align: center; margin-top: 60px;}
+            .hero-text { padding: 0; }
+            .hero-img-container img { max-width: 80%; margin-bottom: 30px; }
+            .about { flex-direction: column; }
+            .gallery img { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#"><img src="MARCELO-LOGO.png" alt="Marcelo Benitez" class="logo-img"></a>
+        <a href="https://wa.me/5541999999999" class="btn-header">Falar no WhatsApp</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Sua melhor versão começa agora.</h1>
+            <p>Mais de 10 anos de experiência transformando vidas em Curitiba e online. Treinamento personalizado com metodologia validada.</p>
+            <a href="#planos" class="cta-btn">COMEÇAR TREINO</a>
+        </div>
+        <div class="hero-img-container">
+            <img src="imagem/marcelo.png" alt="Personal Trainer Marcelo Benitez">
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-img">
+            <img src="imagem/quemsou.jpg" alt="Quem sou eu">
+        </div>
+        <div class="about-text">
+            <h2>Quem é Marcelo Benitez?</h2>
+            <p>Com 35 anos e uma década de atuação, não sou apenas um treinador, sou seu parceiro de resultados.</p>
+            <br>
+            <p>Minha rotina é focada em performance: atuo na SmartFit pela manhã e dedico minhas tardes exclusivamente para alunos que buscam um acompanhamento premium (Presencial e Online).</p>
+        </div>
+    </section>
+
+    <section class="results">
+        <h2>Evoluções Reais</h2>
+        
+        <div class="gallery">
+            <img src="imagem/evolucao1.webp" alt="Antes e Depois 1">
+            <img src="imagem/evolucao2.png" alt="Antes e Depois 2">
+            <img src="imagem/evolucao3.png" alt="Antes e Depois 3">
+        </div>
+
+        <div class="audio-container">
+            <span class="audio-label"><i class="fas fa-microphone"></i> Ouça o que meus alunos dizem:</span>
+            <audio controls>
+                <source src="depoimento.wav" type="audio/wav">
+                Seu navegador não suporta áudio.
+            </audio>
+        </div>
+    </section>
+
+    <section id="planos" class="plans">
+        <div class="section-header">
+            <h2>Planos de Consultoria</h2>
+            <p>Escolha como você quer treinar</p>
+        </div>
+
+        <div class="cards-wrapper">
+            <div class="card">
+                <h3>Consultoria Online</h3>
+                <div class="price">R$ 100<small>/mês</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Treino via App/WhatsApp</li>
+                    <li><i class="fas fa-check"></i> Ajustes semanais</li>
+                    <li><i class="fas fa-check"></i> Análise de vídeos</li>
+                    <li><i class="fas fa-check"></i> Suporte direto comigo</li>
+                </ul>
+                <a href="https://wa.me/5541999999999?text=Quero%20Online" class="btn-card">Quero este</a>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--primary);">
+                <span style="background: var(--primary); color: white; padding: 4px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold;">VAGAS LIMITADAS</span>
+                <h3 style="margin-top: 10px;">Presencial Premium</h3>
+                <div class="price">R$ 50<small>/aula</small></div>
+                <ul class="features">
+                    <li><i class="fas fa-check"></i> Atendimento Presencial</li>
+                    <li><i class="fas fa-check"></i> Correção na hora</li>
+                    <li><i class="fas fa-check"></i> Plano alimentar básico</li>
+                    <li><i class="fas fa-clock"></i> Horários: 15h às 20h</li>
+                </ul>
+                <a href="https://wa.me/5541999999999?text=Quero%20Presencial" class="btn-card" style="background: var(--primary); color: white;">Agendar Aula</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <h2>Pronto para mudar de vida?</h2>
+        <a href="https://wa.me/5541999999999" class="cta-btn" style="background: white; color: var(--primary);">FALAR NO WHATSAPP</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Marcelo Benitez Personal Trainer.</p>
+    </footer>
+
+    <a href="https://wa.me/5541999999999" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
